@@ -15,8 +15,8 @@
         <meta property="og:title" content="Kishoor Subramani | Full Stack Developer">
         <meta property="og:description" content="Explore my portfolio featuring Django and React projects, real-world applications, and professional experience.">
         <meta property="og:type" content="website">
-        <meta property="og:url" content="https://kishore-portfolio-121.onrender.com/">
-        <meta property="og:image" content="https://kishore-portfolio-121.onrender.com/images/preview.png">
+        <meta property="og:url" content="https://kishoor.onrender.com/">
+        <meta property="og:image" content="https://kishoor.onrender.com/images/preview.png">
          
         <meta name="google-site-verification" content="9mfEoQ0CsPIO4Hrqo0H0787cQ__z3I4ENlSyJ25StKg" />
 
@@ -55,8 +55,13 @@
         <section id="home" class="hero-section">
             <div class="container p-0">
                 <div class="hero-content mt-md-5 mt-sm-2">
-                    <h1 class="hero-title"><span class="fs-1">Hi, I'm</span> Kishoor</h1>
-                    <p class="hero-subtitle">Full-Stack Developer | Django • Web Apps</p>
+                    <div class="text-center hero-title">
+                        <h5 class="text-white">Hi, I'm</h5>
+                        <h1>Kishoor</h1>
+                        
+                    </div>
+                    
+                    <p class="hero-subtitle">Full-Stack Developer |  Mobile Apps • Web Apps</p>
                     <p class="hero-btn">I build fast, secure & scalable web applications.</p>
                     <div class=" col-12 col-sm-12 col-md-6 col-lg-5 mx-auto profile-img"></div>
                     
@@ -70,12 +75,12 @@
 
                                      <!--About section-->
 
-        <section class="text-black pb-2 rounded-2 mb-2 mx-sm-1 mx-md-2 about-section" id="about">
+        <section class="text-black pb-2 rounded-2  about-section" id="about">
          <div class="container">
             
-            <div class="">
-                <hr class="text-light py-md-3 py-sm-1">
-                <h2 class="section-title text-black my-md-4 my-sm-1">ABOUT</h2>
+            <div>
+                
+                <h2 class="section-title text-black py-md-5 py-sm-1">ABOUT</h2>
                 <p class="text-lg-center text-sm-start text-black ">I’m a Full-Stack Developer with 1+ year of hands-on experience building real-world web applications using modern web technologies.</p>
                 <p class="text-lg-center text-sm-start text-black ">I specialize in building scalable, secure, and user-friendly applications — from robust backend logic to clean, responsive front-end interfaces.</p>
                 <p class="text-lg-center text-sm-start text-black ">I enjoy solving real problems, optimizing performance, and turning ideas into working digital products that actually help users and businesses grow.</p>
@@ -142,7 +147,7 @@
                                     <!--Skills Section-->
 
                                 
-        <section id="skills" class="content-section py-lg-2 py-md-2 py-sm-5 py-5 rounded-2 mx-sm-1 mx-md-2">
+        <section id="skills" class="content-section py-lg-2 py-md-2 py-sm-5 py-5 rounded-2">
             <div class="container">
                 <h2 class="section-title  py-sm-5">SKILLS</h2>
                 <div class="row slide-container">
@@ -215,7 +220,7 @@
         </section>        
                  <!--Projects section-->
 
-        <section id="projects" class="project-section rounded-2 mx-md-2 mx-sm-1" >   
+        <section id="projects" class="project-section rounded-2" >   
            <h2 class="section-title text-black mt-5">PROJECTS</h2>
             <div class="container-fluid mt-2">
                 
@@ -311,7 +316,7 @@
         </section>
 
         <!-- Services Section -->
-        <section id="services" class="content-section rounded-2 mx-md-2 mx-sm-1 py-md-2 py-sm-2">
+        <section id="services" class="content-section rounded-2 py-md-2 py-sm-2">
             <div class="container">
                 <h2 class="section-title my-5 text-black">SERVICES</h2>
                 <div class="row py-sm-1 py-md-5 slide-container">
@@ -352,7 +357,7 @@
 
 
         <!-- Experience Section -->
-        <section id="experience" class="content-section rounded-2 mx-md-2 mx-sm-1 py-md-5 py-sm-3">
+        <section id="experience" class="content-section rounded-2 py-md-5 py-sm-3">
             <div class="container">
                 <h2 class="section-title my-5 text-black">EXPERICENCE</h2>
                 <div class="row slide-container">
@@ -556,6 +561,107 @@
                     e.target.reset();
                 });
             }
+
+           function createShootingStars() {
+                const hero = document.getElementById('home');
+
+                // Create canvas overlay
+                const canvas = document.createElement('canvas');
+                canvas.style.cssText = `
+                    position: absolute;
+                    top: 0; left: 0;
+                    width: 100%; height: 100%;
+                    pointer-events: none;
+                    z-index: 0;
+                `;
+                hero.style.position = 'relative';
+                hero.insertBefore(canvas, hero.firstChild);
+
+                const ctx = canvas.getContext('2d');
+
+                function resize() {
+                    canvas.width  = hero.offsetWidth;
+                    canvas.height = hero.offsetHeight;
+                }
+                resize();
+                window.addEventListener('resize', resize);
+
+                // Each star: startX, startY, progress, speed, length, delay
+                const stars = [                   
+                    { x: 0, y: 0, progress: -1.5, speed: 0.001, length: 220, delay: 0    },
+                    // { x: 0, y: 0, progress: -1.5, speed: 0.001, length: 200, delay: 90   },
+                    { x: 0, y: 0, progress: -1.5, speed: 0.001, length: 180, delay: 180  },
+                ];
+
+                // Spawn positions — top-right area
+                const spawnPoints = [
+                    { sx: 0.85, sy: 0.05 },
+                    // { sx: 0.95, sy: 0.12 },
+                    { sx: 0.75, sy: 0.02 },
+                ];
+
+                function resetStar(star, i) {
+                    star.x = canvas.width  * spawnPoints[i].sx;
+                    star.y = canvas.height * spawnPoints[i].sy;
+                    star.progress = -star.delay * 0.001;
+                }
+
+                stars.forEach((s, i) => resetStar(s, i));
+
+                const ANGLE = Math.PI * 0.75; // 135 degrees
+                const dx = Math.cos(ANGLE);   // -0.707
+                const dy = Math.sin(ANGLE);   //  0.707  (moves right→left, top→bottom)
+
+                function animate() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                    stars.forEach((star, i) => {
+                    star.progress += star.speed;
+
+                    if (star.progress < 0) return; // still in delay
+
+                    // How far along the travel path
+                    const dist = star.progress * canvas.width * 0.9;
+
+                    // Current head position
+                    const hx = star.x + dx * dist;
+                    const hy = star.y + dy * dist;
+
+                    // Tail end position
+                    const tx = hx - dx * star.length;
+                    const ty = hy - dy * star.length;
+
+                    // Draw gradient tail
+                    const grad = ctx.createLinearGradient(tx, ty, hx, hy);
+                    grad.addColorStop(0, 'rgba(255,255,255,0)');
+                    grad.addColorStop(1, 'rgba(255,255,255,0.9)');
+
+                    ctx.beginPath();
+                    ctx.moveTo(tx, ty);
+                    ctx.lineTo(hx, hy);
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+
+                    // Bright head dot
+                    ctx.beginPath();
+                    ctx.arc(hx, hy, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = 'white';
+                    ctx.fill();
+
+                    // Reset when it leaves the screen
+                    if (hx < -50 || hy > canvas.height + 50) {
+                        resetStar(star, i);
+                    }
+                    });
+
+                    requestAnimationFrame(animate);
+                }
+
+                animate();
+                }
+
+                document.addEventListener('DOMContentLoaded', createShootingStars);
 
 
            document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
